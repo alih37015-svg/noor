@@ -6,7 +6,7 @@
 <title>القرآن الكريم</title>
 <link rel="icon" href="icon.png">
 <link rel="manifest" href="manifest.json">
-<style>
+<style id="shellcss">
   html,body{margin:0;height:100%;background:#0f6b4f;color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
   #boot{display:flex;align-items:center;justify-content:center;height:100%;font-size:34px;letter-spacing:.5px}
 </style>
@@ -31,6 +31,10 @@
     var bytes = new Uint8Array(bin.length);
     for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
     var html = new TextDecoder("utf-8").decode(pako.inflate(bytes));
+    var boot = document.getElementById("boot");
+    if (boot && boot.parentNode) boot.parentNode.removeChild(boot);
+    var sc = document.getElementById("shellcss");
+    if (sc && sc.parentNode) sc.parentNode.removeChild(sc);
     document.open();
     document.write(html);
     document.close();
