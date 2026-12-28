@@ -1,5 +1,5 @@
 const CACHE = "noor-tv-1.0.3";
-const ASSETS = ["./", "./index.html", "./q1.js", "./q2.js", "./q3.js", "./q4.js", "./q5.js", "./q6.js", "./q7.js", "./q8.js", "./manifest.json", "./icon.png"];
+const ASSETS = ["./", "./index.html", "./q1.js", "./q2.js", "./q3.js", "./q4.js", "./q5.js", "./q6.js", "./q7.js", "./q8.js", "./manifest.json"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
 });
